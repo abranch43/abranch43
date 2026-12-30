@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>BranchOS™ | Quote review demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f8;color:#071b33;font:16px/1.5 system-ui,sans-serif}
+header{background:#071b33;color:white;border-bottom:3px solid #e4b85f}
+header div,main,footer{max-width:1050px;margin:auto;padding:20px 5%}
+header div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header b{font-size:21px;letter-spacing:-.6px}
+small,.label{font-size:12px;font-weight:750;letter-spacing:1.25px;text-transform:uppercase}
+header small{color:#e4b85f;text-align:right}
+h1,h2,p{margin:0 0 12px}
+h1{font-size:clamp(29px,4vw,42px);line-height:1.14;letter-spacing:-1.2px;margin-top:12px}
+h2{font-size:19px;line-height:1.3}
+p,footer{color:#455a6e}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;margin:24px 0 14px;align-items:start}
+section{padding:24px;border-radius:15px;background:white;border:1px solid #dae1e9;box-shadow:0 4px 10px #071b3306}
+.label{color:#315f84;margin-bottom:8px}
+.row{padding:9px 0;font-variant-numeric:tabular-nums}
+.rule{border-top:1px solid #d9e1e9;margin-top:10px;padding-top:16px}
+input[type=range]{width:100%;accent-color:#315f84;margin:8px 0 16px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:#071b33;flex-shrink:0}
+label.row{cursor:pointer}
+label span{display:flex;align-items:center;gap:6px}
+output{font-weight:750;font-size:22px}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:8px;padding:12px 16px;background:#071b33;color:white;width:100%}
+button:disabled{color:#546477;background:#e3e9ef;cursor:default}
+button:not(:disabled):hover{background:#315f84}
+button:focus-visible,input:focus-visible{outline:3px solid #ba6611;outline-offset:4px}
+#reset{background:transparent;color:#315f84;width:auto;padding:8px;text-decoration:underline}
+#target{background:#e4b85f;color:#071b33}
+#target:hover{background:#f3ca76}
+#margin{font-size:42px;line-height:1.2;font-weight:750;letter-spacing:-1px}
+.track{height:10px;background:#e2e8ef;position:relative;border-radius:8px;margin:8px 0 20px}
+.track:after{content:"";height:18px;width:3px;position:absolute;left:40%;top:-4px;background:#071b33}
+#bar{height:100%;border-radius:8px;background:#b25414}
+#notice{background:#fff4df;color:#784100;border-left:4px solid #e4b85f;padding:14px;margin-bottom:16px}
+#notice.ok{background:#e4f6ee;color:#11523d;border-color:#188361}
+#draft{margin-top:20px;padding-top:14px;border-top:1px solid #d9e1e9}
+footer{font-size:14px;padding-top:0;padding-bottom:32px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}section{padding:18px}header small{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div><b>BranchOS™</b><small>Synthetic demo</small></div></header>
+<main>
+<h1>Would you send this quote?</h1>
+<p>A contractor quoted $2,000 for an office cleanout. The scope includes hauling away debris. Check the costs and protect a 20% margin before drafting a follow-up.</p>
+<noscript>Enable JavaScript to run this interactive example.</noscript>
+<div class="grid">
+<section>
+<div class="label">01 &nbsp; / &nbsp; Estimate · Q-104</div>
+<h2>Office cleanout</h2>
+<div class="row">Labor <b>$1,200</b></div>
+<div class="row">Supplies &amp; overhead <b>$250</b></div>
+<label class="row"><span><input id="haul" type="checkbox" autocomplete="off">Include haul-away</span><b>$250</b></label>
+<div class="row rule">Estimated cost <b id="cost"></b></div>
+<div class="row"><label for="price">Quote price</label><output id="amount" for="price"></output></div>
+<input id="price" type="range" min="1800" max="2600" step="25" value="2000" autocomplete="off">
+<button id="target" hidden></button>
+</section>
+<section>
+<div class="label">02 &nbsp; / &nbsp; Review</div>
+<h2>Projected margin</h2>
+<div aria-live="polite" aria-atomic="true">
+<div class="row"><span id="margin"></span><b>20% target</b></div>
+<div class="track" aria-hidden="true"><div id="bar"></div></div>
+<div class="row">Projected profit <b id="profit"></b></div>
+<div id="notice"></div>
+</div>
+<button id="approve" disabled>Approve sample &amp; draft follow-up</button>
+<div id="draft" role="status"></div>
+</section>
+</div>
+<div class="row"><small>Human review required</small><button id="reset">Start over</button></div>
+<details><summary>How the numbers work</summary>
+<p>Profit equals price minus estimated cost. Margin equals profit divided by price. The lowest price for a 20% margin is cost divided by 0.80. The demo rounds that price up to a whole dollar.</p>
+<p>Try $2,100 with hauling included. Profit is $400, but the margin is only 19.05%. At $2,125, profit is $425 and margin reaches 20%.</p></details>
+</main>
+<footer>An A+ Enterprise LLC Technology · Standalone rules-based example. All figures are fictional. No uploads, saved entries, live AI calls or messages sent.</footer>
+<script>
+// [SYNTHETIC] Standalone teaching example. All prices are whole US dollars.
+function review(price, haul) {
+  const cost = 1200 + 250 + (haul ? 250 : 0);
+  const floor = Math.ceil(cost * 100 / 80);
+  const profit = price - cost;
+  return { cost, profit, floor, margin: 100 * profit / price, ready: haul && price >= floor };
+}
+
+const el = id => document.getElementById(id);
+const usd = n => '$' + n.toLocaleString('en-US');
+const price = el('price');
+const haul = el('haul');
+const target = el('target');
+const approve = el('approve');
+
+function render(approved = false) {
+  const value = Number(price.value);
+  const r = review(value, haul.checked);
+  const accepted = r.ready && approved === true;
+  el('amount').textContent = usd(value);
+  price.setAttribute('aria-valuetext', usd(value));
+  el('cost').textContent = usd(r.cost);
+  el('profit').textContent = usd(r.profit);
+  el('margin').textContent = r.margin.toFixed(2) + '%';
+  el('bar').style.width = (2 * r.margin) + '%';
+  el('bar').style.background = r.ready ? '#188361' : '#b25414';
+  el('notice').className = r.ready ? 'ok' : '';
+  el('notice').textContent = !haul.checked
+    ? 'Hold · Haul-away is missing. Include the $250 cost to see the full margin.'
+    : !r.ready
+    ? 'Hold · Increase the price by ' + usd(r.floor - value) + ' to reach 20%.'
+    : accepted ? 'Sample approved · Nothing was sent.'
+    : 'Scope complete · Margin meets the target. Review the price before approving.';
+  target.hidden = !haul.checked || r.ready;
+  target.textContent = 'Set price to ' + usd(r.floor);
+  approve.disabled = !r.ready || accepted;
+  approve.textContent = accepted ? 'Sample approved' : 'Approve sample & draft follow-up';
+  el('draft').textContent = accepted
+    ? 'Draft only — Hello, our office cleanout estimate is ' + usd(value) +
+      ', including labor, supplies and debris removal. Does that cover everything you need before we discuss a date?'
+    : '';
+  el('draft').hidden = !accepted;
+}
+for (const input of [price, haul]) input.oninput = () => render();
+target.onclick = () => {
+  price.value = review(Number(price.value), haul.checked).floor;
+  render();
+  approve.focus();
+};
+approve.onclick = () => render(true);
+el('reset').onclick = () => {
+  price.value = 2000;
+  haul.checked = false;
+  render();
+  haul.focus();
+};
+render();
+</script>
+</body>
+</html>
