@@ -8,9 +8,9 @@ In Army logistics, I tracked what was needed and what was on hand. Today I build
 
 A $2,000 cleanout looks profitable until you account for debris removal. Try the estimate, adjust the price and decide whether to approve a follow-up draft.
 
-**[Download the interactive demo](https://github.com/abranch43/abranch43/raw/refs/heads/main/docs/index.html)** · [Read the source](https://github.com/abranch43/abranch43/blob/main/docs/index.html) · [Review the tests](https://github.com/abranch43/abranch43/blob/main/demo.test.cjs)
+**[Download the demo ZIP](https://github.com/abranch43/abranch43/archive/refs/heads/main.zip)** · [Read the source](https://github.com/abranch43/abranch43/blob/main/docs/index.html) · [Review the tests](https://github.com/abranch43/abranch43/blob/main/demo.test.cjs)
 
-Open the downloaded HTML file in your browser. It runs offline with fictional figures. No sign-in, uploads or messages.
+Extract the ZIP and open `docs/index.html` in your browser. Select **Include haul-away**, then **Set price to $2,125** and approve the sample to see the draft. It runs offline with fictional figures. No sign-in, uploads or messages.
 
 | Estimate | Price | Cost | Margin | Decision |
 | --- | ---: | ---: | ---: | --- |
